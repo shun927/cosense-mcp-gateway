@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build & typegen outputs
+dist/
+.wrangler/
+worker-configuration.d.ts
+
+# Secrets & local environment files
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Environment-specific Wrangler configs containing real resource IDs and URLs
+# Copy from wrangler.example.jsonc locally before deploying
+apps/*/wrangler.jsonc
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

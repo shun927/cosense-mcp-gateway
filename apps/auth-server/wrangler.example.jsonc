@@ -1,0 +1,130 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cosense-auth-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "ISSUER": "https://cosense-auth-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
+    "ALLOWED_RESOURCES": "https://cosense-mcp-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
+    "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,http://localhost:*,http://127.0.0.1:*",
+    "REFRESH_TOKEN_TTL_SECONDS": "2592000",
+    "DCR_ENABLED": "true"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "<YOUR_PROD_KV_NAMESPACE_ID>"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "REGISTER_LIMITER",
+      "namespace_id": "3001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "AUTHORIZE_LIMITER",
+      "namespace_id": "3002",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    },
+    {
+      "name": "ADMIN_LIMITER",
+      "namespace_id": "3003",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "secrets": {
+    "required": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "ALLOWED_GOOGLE_SUB",
+      "ALLOWED_GOOGLE_EMAIL",
+      "AUTH_ADMIN_TOKEN"
+    ]
+  },
+  "env": {
+    "dev": {
+      "name": "cosense-auth-server-dev",
+      "observability": {
+        "enabled": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        },
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 0.1
+        }
+      },
+      "vars": {
+        "ISSUER": "https://cosense-auth-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
+        "ALLOWED_RESOURCES": "https://cosense-mcp-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
+        "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,http://localhost:*,http://127.0.0.1:*",
+        "REFRESH_TOKEN_TTL_SECONDS": "2592000",
+        "DCR_ENABLED": "true"
+      },
+      "kv_namespaces": [
+        {
+          "binding": "OAUTH_KV",
+          "id": "<YOUR_DEV_KV_NAMESPACE_ID>"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "REGISTER_LIMITER",
+          "namespace_id": "3101",
+          "simple": {
+            "limit": 20,
+            "period": 60
+          }
+        },
+        {
+          "name": "AUTHORIZE_LIMITER",
+          "namespace_id": "3102",
+          "simple": {
+            "limit": 40,
+            "period": 60
+          }
+        },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "3103",
+          "simple": {
+            "limit": 20,
+            "period": 60
+          }
+        }
+      ],
+      "secrets": {
+        "required": [
+          "GOOGLE_CLIENT_ID",
+          "GOOGLE_CLIENT_SECRET",
+          "ALLOWED_GOOGLE_SUB",
+          "ALLOWED_GOOGLE_EMAIL",
+          "AUTH_ADMIN_TOKEN"
+        ]
+      }
+    }
+  }
+}

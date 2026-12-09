@@ -1,0 +1,22 @@
+{
+  "name": "cosense-mcp-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typegen": "npm --workspace=apps/auth-server run typegen && npm --workspace=apps/mcp-server run typegen",
+    "typecheck": "npm --workspace=packages/shared run typecheck && npm --workspace=apps/auth-server run typecheck && npm --workspace=apps/mcp-server run typecheck",
+    "test": "npm --workspace=apps/auth-server run test && npm --workspace=apps/mcp-server run test"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.171.1"
+  }
+}

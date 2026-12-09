@@ -1,0 +1,216 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cosense-mcp-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "COSENSE_ORIGIN": "https://scrapbox.io",
+    "COSENSE_PROJECT": "<YOUR_COSENSE_PROJECT>",
+    "COSENSE_READ_MODE": "public",
+    "ENABLE_WRITE": "false",
+    "MAX_DAILY_WRITES": "30",
+    "MAX_DAILY_VM_WRITES": "5",
+    "MAX_VECTORS": "4000",
+    "SUBBATCH_SIZE": "2",
+    "AUTH_SERVER_URL": "https://cosense-auth-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
+    "MCP_SERVER_URL": "https://cosense-mcp-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
+    "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com"
+  },
+  "services": [
+    {
+      "binding": "AUTH_SERVER",
+      "service": "cosense-auth-server"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "cosense-mcp-bge-m3"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cosense-mcp-db",
+      "database_id": "<YOUR_PROD_D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "cosense-scan-sync",
+      "binding": "SCAN_SYNC_WORKFLOW",
+      "class_name": "ScanSyncWorkflow"
+    },
+    {
+      "name": "cosense-batch-index",
+      "binding": "BATCH_INDEX_WORKFLOW",
+      "class_name": "BatchIndexWorkflow"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "MCP_READ_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "MCP_WRITE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "ADMIN_LIMITER",
+      "namespace_id": "1003",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "UNAUTH_LIMITER",
+      "namespace_id": "1004",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": ["0 */6 * * *"]
+  },
+  "secrets": {
+    "required": [
+      "COSENSE_PAT",
+      "ADMIN_ACCESS_TOKEN"
+    ]
+  },
+  "env": {
+    "dev": {
+      "name": "cosense-mcp-server-dev",
+      "observability": {
+        "enabled": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        },
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 0.1
+        }
+      },
+      "vars": {
+        "COSENSE_ORIGIN": "https://scrapbox.io",
+        "COSENSE_PROJECT": "<YOUR_DEV_COSENSE_PROJECT>",
+        "COSENSE_READ_MODE": "public",
+        "ENABLE_WRITE": "true",
+        "MAX_DAILY_WRITES": "50",
+        "MAX_DAILY_VM_WRITES": "10",
+        "MAX_VECTORS": "200",
+        "SUBBATCH_SIZE": "2",
+        "AUTH_SERVER_URL": "https://cosense-auth-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
+        "MCP_SERVER_URL": "https://cosense-mcp-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
+        "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com,http://localhost:6274,http://127.0.0.1:6274"
+      },
+      "services": [
+        {
+          "binding": "AUTH_SERVER",
+          "service": "cosense-auth-server-dev"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "vectorize": [
+        {
+          "binding": "VECTORIZE",
+          "index_name": "cosense-mcp-dev-bge-m3"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cosense-mcp-dev-db",
+          "database_id": "<YOUR_DEV_D1_DATABASE_ID>",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "workflows": [
+        {
+          "name": "cosense-scan-sync-dev",
+          "binding": "SCAN_SYNC_WORKFLOW",
+          "class_name": "ScanSyncWorkflow"
+        },
+        {
+          "name": "cosense-batch-index-dev",
+          "binding": "BATCH_INDEX_WORKFLOW",
+          "class_name": "BatchIndexWorkflow"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "MCP_READ_LIMITER",
+          "namespace_id": "2001",
+          "simple": {
+            "limit": 120,
+            "period": 60
+          }
+        },
+        {
+          "name": "MCP_WRITE_LIMITER",
+          "namespace_id": "2002",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          }
+        },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "2003",
+          "simple": {
+            "limit": 20,
+            "period": 60
+          }
+        },
+        {
+          "name": "UNAUTH_LIMITER",
+          "namespace_id": "2004",
+          "simple": {
+            "limit": 60,
+            "period": 60
+          }
+        }
+      ],
+      "triggers": {
+        "crons": []
+      },
+      "secrets": {
+        "required": [
+          "COSENSE_PAT",
+          "ADMIN_ACCESS_TOKEN"
+        ]
+      }
+    }
+  }
+}

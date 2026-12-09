@@ -1,0 +1,16 @@
+{
+  "name": "@cosense-mcp/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./auth-types": "./src/auth-types.ts",
+    "./crypto": "./src/crypto.ts",
+    "./origin": "./src/origin.ts",
+    "./logger": "./src/logger.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

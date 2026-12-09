@@ -1,0 +1,5 @@
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+ALLOWED_GOOGLE_SUB=109876543210987654321
+ALLOWED_GOOGLE_EMAIL=you@gmail.com
+AUTH_ADMIN_TOKEN=replace-with-at-least-32-random-characters
