@@ -23,19 +23,19 @@ Cosense の認証情報（PAT / Service Account Key）を Cloudflare Workers Sec
 
 ## Web クリッパー動作イメージ
 
-### 1. ワンクリック即保存 → タップでメモ・自動リンクを追記（GIF）
+### 1. 操作フロー（PC ブックマークレット / iPhone 共有シート）
 
-ブックマークレットを押すと小窓で即座に保存し、放置すれば約 5 秒で自動で閉じます。小窓をタップして「詳細・メモを追加」を押すと、URL や抜粋を重複させずにメモ・自動 `[ブラケットリンク]`・関連ページ・タグをそのまま追記できます。
+PC はブックマークレットで小窓即保存（放置で約 5 秒後に自動クローズ、タップで詳細追記）、iPhone は共有シートからアプリを切り替えず裏で即保存し、上に表示されるメニューからそのまま完了またはメモ追記へ進めます。
 
-<p align="center">
-  <img src="./docs/assets/clipper-flow.gif" alt="Cosense Web クリッパー操作フロー（小窓即保存から詳細・メモ追記まで）" width="540">
-</p>
-
-### 2. プレビュー編集画面（PC）＆ モバイル表示（iPhone）
-
-| PC プレビュー編集（自動 `[リンク]` 候補・関連ページ・Cosense 記法） | モバイル（iPhone 幅・保存済みページへの追記画面） |
+| PC（小窓で即保存 → タップでメモ・自動リンク追記） | iPhone（共有シート → 裏で即保存 → メニューから追記） |
 | :---: | :---: |
-| <img src="./docs/assets/clipper-preview-pc.png" alt="PC プレビュー編集画面" width="430"> | <img src="./docs/assets/clipper-mobile.png" alt="iPhone モバイル表示画面" width="260"> |
+| <img src="./docs/assets/clipper-flow.gif" alt="PC Web クリッパー操作フロー" width="460"> | <img src="./docs/assets/clipper-iphone-flow.gif" alt="iPhone 共有シートからのクリップ操作フロー" width="240"> |
+
+### 2. プレビュー編集画面（PC）＆ モバイル追記画面（iPhone）
+
+| PC プレビュー編集（自動 `[リンク]` 候補・関連ページ・Cosense 記法） | モバイル（自動 `[リンク]`・関連ページチップ表示） |
+| :---: | :---: |
+| <img src="./docs/assets/clipper-preview-pc.png" alt="PC プレビュー編集画面" width="430"> | <img src="./docs/assets/clipper-mobile.png" alt="iPhone モバイル表示画面" width="240"> |
 
 ## アーキテクチャ
 
