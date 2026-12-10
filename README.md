@@ -27,9 +27,9 @@ Cosense の認証情報（PAT / Service Account Key）を Cloudflare Workers Sec
 
 PC はブックマークレットで小窓即保存（放置で約 5 秒後に自動クローズ、タップで詳細追記）、iPhone は共有シートからアプリを切り替えず裏で即保存し、上に表示されるメニューからそのまま完了またはメモ追記へ進めます。
 
-| PC（小窓で即保存 → タップでメモ・自動リンク追記） | iPhone（共有シート → 裏で即保存 → メニューから追記） |
+| PC（小窓で即保存 → メモ・関連ページ追記 → 生成された Cosense ページ） | iPhone（共有シート → 裏で即保存 → メニューから追記） |
 | :---: | :---: |
-| <img src="./docs/assets/clipper-flow.gif" alt="PC Web クリッパー操作フロー" width="460"> | <img src="./docs/assets/clipper-iphone-flow.gif" alt="iPhone 共有シートからのクリップ操作フロー" width="240"> |
+| <img src="./docs/assets/clipper-flow.gif" alt="PC Web クリッパー操作フロー（保存から生成された Cosense ページまで）" width="560"> | <img src="./docs/assets/clipper-iphone-flow.gif" alt="iPhone 共有シートからのクリップ操作フロー" width="220"> |
 
 ### 2. プレビュー編集画面（PC）＆ モバイル追記画面（iPhone）
 
