@@ -15,6 +15,9 @@ Cosense の認証情報（PAT / Service Account Key）を Cloudflare Workers Sec
   - ブラウザが使えないヘッドレス VM / CI 向けに、スコープ限定 Bearer トークン（`VM_READ_TOKEN` / `VM_WRITE_TOKEN`）の併用にも対応。
 - **多層ガード付きの安全な書き込み**
   - 既定は読み取り専用（`ENABLE_WRITE="false"`）。有効化時も「公開プロジェクト向け DLP 検査（API キー・秘密鍵・JWT・PII 検出時拒否）」「送信前 D1 原子予約（日次上限・冪等キー・監査ログ）」「二重追記防止」「無デプロイ緊急停止（`/admin/write-disable`）」で保護します。
+- **控えめな自動 `[ブラケットリンク]` 付き Cosense Web クリッパー（`/clip`）**
+  - PC ブラウザ（Edge / Chrome / Safari 共通ブックマークレット）と iPhone（共有シート用 iOS ショートカット：確認なし即保存 / Safari プレビューの両対応）から記事・YouTube・X ポストを保存可能。
+  - D1 ページ台帳を使った高精度・控えめな既存タイトル自動リンク、Vectorize の高類似度マッチのみの関連ページ提案、任意の Workers AI 要約（既定 OFF）、同名ページ存在時の区切り線付き自動追記に対応します。
 - **1 Worker = 1 プロジェクト固定 & 非公開プロジェクト拡張性**
   - 公開プロジェクト（`COSENSE_READ_MODE="public"`）のほか、将来的に非公開プロジェクト（`service_account` / `pat`）を別 MCP Worker として追加する際も Auth Server を共有して横展開できます。
 
@@ -75,8 +78,9 @@ flowchart LR
 │   └── mcp-server/                  # MCP Resource Server + 同期 Workflows (Worker)
 │       ├── migrations/0001_init.sql # D1 スキーマ
 │       ├── src/
-│       │   ├── index.ts             # HTTP ルーター / RFC 9728 / /admin/* / Cron
+│       │   ├── index.ts             # HTTP ルーター / RFC 9728 / /admin/* / /clip / Cron
 │       │   ├── auth.ts              # OAuthResourceServer + VM 限定 Bearer + 128KB 制限
+│       │   ├── clipper/             # Web クリッパー（認証・OGP/oEmbed・自動リンク・要約・UI）
 │       │   ├── mcp/server.ts        # 5 MCP ツール定義
 │       │   ├── cosense/             # Cosense API クライアント・URL エンコード・編集 API
 │       │   ├── db/                  # D1 リポジトリ・WriteGuard・公開 DLP
@@ -121,6 +125,7 @@ npm test
 | **Claude（Web / モバイル）** | 同上 | PC Web の設定 → コネクタ → カスタムコネクタを追加（Pro 以上）。 |
 | **Claude Code / Codex / Gemini CLI** | 同上 | HTTP リモート MCP として登録（ローカルループバック `http://localhost:*` を許可済み）。 |
 | **ヘッドレス VM / 自動化** | 同上 | 必要に応じて `VM_READ_TOKEN`（任意で `VM_WRITE_TOKEN`）を Secret 登録し、`Authorization: Bearer <TOKEN>` で接続。 |
+| **Web クリッパー（PC / iPhone）** | `https://<your-mcp-worker>.workers.dev/clip` | `CLIPPER_TOKEN` を Secret 登録。PC は Edge/Chrome/Safari 共通ブックマークレット、iPhone は共有シート用ショートカット（即保存 / プレビュー確認）に対応。 |
 
 ## 開発・検証コマンド
 

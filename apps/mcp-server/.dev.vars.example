@@ -5,3 +5,5 @@ ADMIN_ACCESS_TOKEN=replace-with-at-least-32-random-characters
 # Optional: VM scoped tokens (must start with cmcp_vm_ followed by 32 random bytes in base64url, >= 51 chars)
 # VM_READ_TOKEN=cmcp_vm_replace_with_43_base64url_chars_xxxxxxxxxxxx
 # VM_WRITE_TOKEN=cmcp_vm_replace_with_43_base64url_chars_xxxxxxxxxxxx
+# Optional: Web Clipper token (recommended: cmcp_clip_ + 32 random bytes in base64url, >= 32 chars)
+# CLIPPER_TOKEN=cmcp_clip_replace_with_43_base64url_chars_xxxxxxxxxxxx

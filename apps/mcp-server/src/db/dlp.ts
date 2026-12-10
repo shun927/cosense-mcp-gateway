@@ -40,6 +40,11 @@ const SECRET_RULES: Array<{ rule: string; regex: RegExp; reason: string }> = [
     reason: "Gateway VM token pattern detected",
   },
   {
+    rule: "gateway_clipper_token",
+    regex: /\bcmcp_clip_[A-Za-z0-9_-]{16,}\b/,
+    reason: "Gateway Clipper token pattern detected",
+  },
+  {
     rule: "slack_token",
     regex: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/,
     reason: "Slack token pattern detected",

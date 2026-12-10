@@ -6,7 +6,7 @@ export const SUPPORTED_SCOPES = [SCOPE_READ, SCOPE_WRITE, SCOPE_OFFLINE] as cons
 
 export type McpScope = typeof SCOPE_READ | typeof SCOPE_WRITE;
 
-export type AuthMethod = "oauth" | "vm_token";
+export type AuthMethod = "oauth" | "vm_token" | "clipper_token";
 
 export interface OAuthUserProps {
   userId: string;
@@ -25,6 +25,8 @@ export interface VerifiedMcpAuth {
 export const VM_TOKEN_PREFIX = "cmcp_vm_";
 /** Prefix (8 chars) + 32 random bytes base64url (43 chars) = 51 chars minimum */
 export const VM_TOKEN_MIN_LENGTH = 51;
+export const CLIPPER_TOKEN_PREFIX = "cmcp_clip_";
+export const CLIPPER_TOKEN_MIN_LENGTH = 32;
 export const ADMIN_TOKEN_MIN_LENGTH = 32;
 
 export function parseCsv(raw: string | undefined): string[] {

@@ -204,6 +204,17 @@ export class GatewayRepository {
     return res.results;
   }
 
+  async listActivePageTitles(limit = 5000): Promise<string[]> {
+    const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10000);
+    const res = await this.db
+      .prepare(
+        "SELECT title FROM pages WHERE deleted_at IS NULL ORDER BY updated_at DESC LIMIT ?",
+      )
+      .bind(safeLimit)
+      .all<{ title: string }>();
+    return res.results.map((r) => r.title);
+  }
+
   async getPageById(pageId: string): Promise<PageLedgerRow | null> {
     return (
       (await this.db

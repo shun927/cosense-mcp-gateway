@@ -9,6 +9,7 @@ import {
   SCOPE_WRITE,
 } from "@cosense-mcp/shared";
 import { getResourceServer, verifyAdminToken } from "./auth.ts";
+import { handleClipperRoutes } from "./clipper/routes.ts";
 import { GatewayRepository } from "./db/repository.ts";
 import { BatchIndexWorkflow } from "./sync/batch-workflow.ts";
 import { ScanSyncWorkflow } from "./sync/scan-workflow.ts";
@@ -152,6 +153,13 @@ export default {
       return jsonResponse({ error: "forbidden_host" }, 403);
     }
 
+    const url = new URL(request.url);
+
+    // 1.5. Web Clipper routes (/clip and /clip/api/*) use dedicated same-origin & CSRF policy
+    if (url.pathname === "/clip" || url.pathname.startsWith("/clip/")) {
+      return handleClipperRoutes(request, env);
+    }
+
     // 2. Origin header validation (CLI / server-to-server without Origin allowed)
     const originCheck = checkOrigin(request, env.ALLOWED_ORIGINS, env.MCP_SERVER_URL);
     if (!originCheck.allowed) {
@@ -164,8 +172,6 @@ export default {
       applyCorsHeaders(headers, originCheck.origin);
       return new Response(null, { status: 204, headers });
     }
-
-    const url = new URL(request.url);
 
     // 4. Unauthenticated health check (no project/config disclosure)
     if (request.method === "GET" && url.pathname === "/health") {

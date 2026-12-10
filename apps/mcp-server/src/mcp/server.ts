@@ -7,24 +7,13 @@ import {
 } from "@cosense-mcp/shared";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { CosenseClient } from "../cosense/client.ts";
 import { appendCosenseLines, createCosensePage } from "../cosense/edit.ts";
 import { validateTitle } from "../cosense/encode.ts";
-import { CosenseApiError, type CosenseReadMode } from "../cosense/types.ts";
+import { buildCosenseClient, enqueuePostWriteIndex } from "../cosense/runtime.ts";
+import { CosenseApiError } from "../cosense/types.ts";
 import { GatewayRepository } from "../db/repository.ts";
 import { WriteGuard, WriteGuardError } from "../db/write-guard.ts";
 import { searchNotesUnified } from "../search/hybrid.ts";
-
-function buildCosenseClient(env: Env): CosenseClient {
-  return new CosenseClient({
-    origin: env.COSENSE_ORIGIN,
-    project: env.COSENSE_PROJECT,
-    readMode: env.COSENSE_READ_MODE as CosenseReadMode,
-    pat: env.COSENSE_PAT,
-    serviceAccountKey: (env as unknown as Record<string, string | undefined>)
-      .COSENSE_SERVICE_ACCOUNT_KEY,
-  });
-}
 
 async function checkLimiter(limiter: RateLimit | undefined, key: string): Promise<void> {
   if (!limiter) return;
@@ -87,43 +76,6 @@ function formatSafeToolError(toolName: string, err: unknown): {
       },
     ],
   };
-}
-
-async function enqueuePostWriteIndex(
-  env: Env,
-  repo: GatewayRepository,
-  params: { pageId: string | null; title: string; commitId: string | null },
-): Promise<void> {
-  if (!params.pageId) return;
-  const nowSec = Math.floor(Date.now() / 1000);
-  await repo.enqueuePagesForSync(
-    [
-      {
-        pageId: params.pageId,
-        title: params.title,
-        updatedAt: nowSec,
-        priority: 1,
-      },
-    ],
-    { resetAttempts: true, nowSec },
-  );
-
-  const safeCommit = (params.commitId ?? String(nowSec)).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32);
-  const instanceId = `batch-write-${params.pageId}-${safeCommit}`.slice(0, 100);
-  try {
-    await env.BATCH_INDEX_WORKFLOW.create({
-      id: instanceId,
-      params: { scanId: `write-${params.pageId}-${safeCommit}`, depth: 0 },
-    });
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (!msg.toLowerCase().includes("already exists")) {
-      logError("post_write_workflow_dispatch_failed", {
-        pageId: params.pageId,
-        error: msg,
-      });
-    }
-  }
 }
 
 export function createCosenseMcpServer(params: {

@@ -55,6 +55,18 @@ export function randomBase64Url(byteLength: number): string {
   return bytesToBase64Url(bytes);
 }
 
+export async function hmacSha256Base64Url(secret: string, message: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
+  return bytesToBase64Url(new Uint8Array(sig));
+}
+
 /**
  * Constant-time string comparison using SHA-256 digest equality.
  * Safe against variable-length timing leaks in Web Crypto environments.

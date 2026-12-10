@@ -69,3 +69,16 @@
 - `daily_write_counts`: 日次書き込み上限カウンタ（全体枠・VM 枠）
 - `write_idempotency`: 送信前予約・結果キャッシュ・応答喪失復旧用テーブル
 - `write_audit_log`: 全書き込み試行の監査ログ
+
+---
+
+## 6. Web クリッパー設計（`/clip`・`/clip/api/*`）
+
+`cosense-mcp-server` に同居させることで、追加 Worker や KV 書き込みを増やさずに既存の D1 台帳・Vectorize・WriteGuard・即時再インデックス基盤を再利用します。
+
+- **認証と境界防御**: `CLIPPER_TOKEN`（32 文字以上、未設定時フェイルクローズ）による `Authorization: Bearer`（iOS ショートカット向け）と、HMAC-SHA256 署名付き HttpOnly Cookie（`__Host-clipper_session`、KV 書き込み 0、ブラウザ向け）の 2 方式をサポート。`/clip/api/*` は同一オリジン制限に加え、Cookie 認証時の POST にカスタムヘッダー（`X-Requested-With: cosense-clipper`）を要求し CSRF を防止します。
+- **SSRF 対策付きメタ情報取得**: URL は `http/https` の公開ホストのみ許可し、プライベート IP・ループバック・IPv4-mapped IPv6・数値 IP 難読化・内部ホストおよびリダイレクト先を遮断します。HTML 読み取りは 128 KB ストリーミング上限＋タイムアウトで保護し、YouTube / X は公式 oEmbed API を使用します。
+- **控えめな自動リンクと関連ページ**:
+  - 本文中の既存ページ名自動リンクは D1 `pages` テーブルを辞書とし、短い語（日本語 2 文字以下・英数字 3 文字以下）・日付・汎用ストップワード・URL/既存ブラケット/コードブロック内を除外、最長一致・初回出現のみ・最大 5 件に抑制します。
+  - 関連ページ候補は Vectorize のセマンティック検索で高類似度（`>= 0.72`）のみ最大 3 件を提示し、該当なしの場合は関連欄を出力しません。
+- **安全な書き込みと追記フォールバック**: 全書き込みが `WriteGuard`（キルスイッチ・公開 DLP・日次上限・冪等・監査ログ `auth_method='clipper_token'`）を経由し、同名ページが既に存在する場合はエラーにせず `---` 区切り線付きで末尾追記します。書き込み成功後は即座に `BatchIndexWorkflow` へキュー投入します。
