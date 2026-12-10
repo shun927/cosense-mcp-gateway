@@ -21,6 +21,22 @@ Cosense の認証情報（PAT / Service Account Key）を Cloudflare Workers Sec
 - **1 Worker = 1 プロジェクト固定 & 非公開プロジェクト拡張性**
   - 公開プロジェクト（`COSENSE_READ_MODE="public"`）のほか、将来的に非公開プロジェクト（`service_account` / `pat`）を別 MCP Worker として追加する際も Auth Server を共有して横展開できます。
 
+## Web クリッパー動作イメージ
+
+### 1. ワンクリック即保存 → タップでメモ・自動リンクを追記（GIF）
+
+ブックマークレットを押すと小窓で即座に保存し、放置すれば約 5 秒で自動で閉じます。小窓をタップして「詳細・メモを追加」を押すと、URL や抜粋を重複させずにメモ・自動 `[ブラケットリンク]`・関連ページ・タグをそのまま追記できます。
+
+<p align="center">
+  <img src="./docs/assets/clipper-flow.gif" alt="Cosense Web クリッパー操作フロー（小窓即保存から詳細・メモ追記まで）" width="540">
+</p>
+
+### 2. プレビュー編集画面（PC）＆ モバイル表示（iPhone）
+
+| PC プレビュー編集（自動 `[リンク]` 候補・関連ページ・Cosense 記法） | モバイル（iPhone 幅・保存済みページへの追記画面） |
+| :---: | :---: |
+| <img src="./docs/assets/clipper-preview-pc.png" alt="PC プレビュー編集画面" width="430"> | <img src="./docs/assets/clipper-mobile.png" alt="iPhone モバイル表示画面" width="260"> |
+
 ## アーキテクチャ
 
 ```mermaid
@@ -92,6 +108,7 @@ flowchart LR
 ├── packages/
 │   └── shared/                      # 共通型・定数時間比較・Host/Origin/CORS・構造化ロガー
 └── docs/
+    ├── assets/                      # README 掲載用の動作イメージ GIF・スクリーンショット
     ├── setup.md                     # 環境構築・デプロイ・クライアント接続・運用ガイド
     └── architecture.md              # アーキテクチャ・Free プラン最適化・セキュリティ設計
 ```
