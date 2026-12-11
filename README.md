@@ -140,6 +140,7 @@ npm test
 | :--- | :--- | :--- |
 | **ChatGPT（Web / モバイル）** | `https://<your-mcp-worker>.workers.dev/mcp` | PC Web のプラグイン → カスタム MCP 追加で登録。OAuth 詳細設定の登録方法は **動的クライアント登録（DCR）** を推奨。一度登録すればモバイルアプリでも利用可能。 |
 | **Claude（Web / モバイル）** | 同上 | PC Web の設定 → コネクタ → カスタムコネクタを追加（Pro 以上）。 |
+| **Meta Muse（スマホアプリ / Web）** | 同上 | OAuth 2.1（DCR + `https://agent.meta.ai/api/hatch/oauth/callback`）および Bearer トークン（`VM_READ_TOKEN` / `VM_WRITE_TOKEN`）の両方に対応。チャットからカスタムコネクター作成を指示して接続可能。 |
 | **Claude Code / Codex / Gemini CLI** | 同上 | HTTP リモート MCP として登録（ローカルループバック `http://localhost:*` を許可済み）。 |
 | **ヘッドレス VM / 自動化** | 同上 | 必要に応じて `VM_READ_TOKEN`（任意で `VM_WRITE_TOKEN`）を Secret 登録し、`Authorization: Bearer <TOKEN>` で接続。 |
 | **Web クリッパー（PC / iPhone）** | `https://<your-mcp-worker>.workers.dev/clip` | `CLIPPER_TOKEN` を Secret 登録。PC は Edge/Chrome/Safari 共通ブックマークレット、iPhone は共有シート用ショートカット（即保存 / プレビュー確認）に対応。 |

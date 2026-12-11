@@ -26,7 +26,7 @@
     "SUBBATCH_SIZE": "2",
     "AUTH_SERVER_URL": "https://cosense-auth-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
     "MCP_SERVER_URL": "https://cosense-mcp-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
-    "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com"
+    "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com,https://agent.meta.ai,https://muse.ai,https://muse.meta.ai"
   },
   "services": [
     {
@@ -131,7 +131,7 @@
         "SUBBATCH_SIZE": "2",
         "AUTH_SERVER_URL": "https://cosense-auth-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
         "MCP_SERVER_URL": "https://cosense-mcp-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
-        "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com,http://localhost:6274,http://127.0.0.1:6274"
+        "ALLOWED_ORIGINS": "https://claude.ai,https://claude.com,https://chatgpt.com,https://gemini.google.com,https://agent.meta.ai,https://muse.ai,https://muse.meta.ai,http://localhost:6274,http://127.0.0.1:6274"
       },
       "services": [
         {

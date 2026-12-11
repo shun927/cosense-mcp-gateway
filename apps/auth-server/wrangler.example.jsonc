@@ -18,7 +18,7 @@
   "vars": {
     "ISSUER": "https://cosense-auth-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
     "ALLOWED_RESOURCES": "https://cosense-mcp-server.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
-    "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,http://localhost:*,http://127.0.0.1:*",
+    "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,https://agent.meta.ai/api/hatch/oauth/callback,https://agent.meta.ai/oauth/*,https://muse.ai/oauth/*,https://muse.meta.ai/oauth/*,http://localhost:*,http://127.0.0.1:*",
     "REFRESH_TOKEN_TTL_SECONDS": "2592000",
     "DCR_ENABLED": "true"
   },
@@ -80,7 +80,7 @@
       "vars": {
         "ISSUER": "https://cosense-auth-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev",
         "ALLOWED_RESOURCES": "https://cosense-mcp-server-dev.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/mcp",
-        "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,http://localhost:*,http://127.0.0.1:*",
+        "ALLOWED_REDIRECT_PATTERNS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://chatgpt.com/connector/oauth/*,https://vertexaisearch.cloud.google.com/oauth-redirect,https://oauth-redirect.googleusercontent.com/r/*,https://agent.meta.ai/api/hatch/oauth/callback,https://agent.meta.ai/oauth/*,https://muse.ai/oauth/*,https://muse.meta.ai/oauth/*,http://localhost:*,http://127.0.0.1:*",
         "REFRESH_TOKEN_TTL_SECONDS": "2592000",
         "DCR_ENABLED": "true"
       },

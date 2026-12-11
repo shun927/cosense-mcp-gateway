@@ -140,6 +140,23 @@ curl "https://cosense-mcp-server.<YOUR_SUBDOMAIN>.workers.dev/admin/status" \
 1. PC ブラウザで `https://claude.ai/settings/connectors` を開き、カスタムコネクタを追加します（Pro 以上）。
 2. MCP URL に `https://cosense-mcp-server.<YOUR_SUBDOMAIN>.workers.dev/mcp` を入力し、Google ログインと承認を完了します。
 
+### Meta Muse（スマホアプリ / Web）
+
+Meta Muse の公式 OAuth コールバック（`https://agent.meta.ai/api/hatch/oauth/callback`）およびオリジン（`https://agent.meta.ai` 等）を既定で許可リストに含めています。
+
+1. **OAuth 2.1（推奨・本人 Google ログイン）**:
+   - Muse アプリのチャットで以下のようにカスタムコネクターの作成・接続を指示します：
+     ```text
+     新しいリモート MCP サーバーのカスタムコネクターを作成して接続してください：
+     - 名前: Cosense
+     - 方式: Streamable HTTP
+     - URL: https://cosense-mcp-server.<YOUR_SUBDOMAIN>.workers.dev/mcp
+     - 認証: OAuth
+     ```
+   - 表示された認可リンクから同意画面 → Google ログインを完了すると接続されます。
+2. **Bearer トークン方式（Muse Secure VM / Credentials Store を使う場合）**:
+   - OAuth 認証フローではなく API キー／Bearer 認証で接続したい場合は、下記のヘッドレス VM 向け `VM_READ_TOKEN`（書き込みも許可する場合は `VM_WRITE_TOKEN`）を Secret 登録し、Muse の認証情報入力プロンプトへ渡してください。
+
 ### Claude Code / Codex / Gemini CLI
 
 HTTP リモート MCP サーバーとして同じ URL を登録します（`http://localhost:*` / `http://127.0.0.1:*` は既定で許可リストに含まれています）。

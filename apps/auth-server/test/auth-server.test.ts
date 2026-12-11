@@ -14,7 +14,7 @@ import {
 } from "../src/redirect-policy.ts";
 
 const PATTERNS =
-  "https://claude.ai/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,http://localhost:*,http://127.0.0.1:*";
+  "https://claude.ai/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,https://agent.meta.ai/api/hatch/oauth/callback,https://agent.meta.ai/oauth/*,https://muse.ai/oauth/*,https://muse.meta.ai/oauth/*,http://localhost:*,http://127.0.0.1:*";
 
 describe("redirect-policy", () => {
   it("allows exact allowlisted URIs and loopback wildcard ports", () => {
@@ -22,6 +22,13 @@ describe("redirect-policy", () => {
     expect(
       isRedirectUriAllowed("https://chatgpt.com/connector_platform_oauth_redirect", PATTERNS),
     ).toBe(true);
+    expect(
+      isRedirectUriAllowed("https://agent.meta.ai/api/hatch/oauth/callback", PATTERNS),
+    ).toBe(true);
+    expect(isRedirectUriAllowed("https://muse.ai/oauth/callback", PATTERNS)).toBe(true);
+    expect(
+      isRedirectUriAllowed("https://agent.meta.ai.evil.example/api/hatch/oauth/callback", PATTERNS),
+    ).toBe(false);
     expect(isRedirectUriAllowed("http://localhost:54321/callback", PATTERNS)).toBe(true);
     expect(isRedirectUriAllowed("http://127.0.0.1:8080/oauth/cb", PATTERNS)).toBe(true);
   });
